@@ -8,6 +8,9 @@ def main(argv):
         return 2
     if "--selftest" in argv:
         assert 1<=len(TEXT)<=LIMIT and TEXT.strip()==TEXT
+        # Guard the exact exchange layout: five LF lines, no CR or trailing spaces.
+        assert TEXT.count("\n")==4 and "\r" not in TEXT
+        assert all(line==line.rstrip() for line in TEXT.split("\n"))
         beats=["LedgerTap","62 out of 100","I answered:","80 out of 100, sold"]
         for beat in beats:
             assert beat in TEXT, beat
